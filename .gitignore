@@ -1,0 +1,15 @@
+# Secrets: never upload these
+.env
+*.key
+
+# Personal Claude Code settings for this computer only
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Mac system files
+.DS_Store
+
+# Python's automatically generated files
+__pycache__/
+*.pyc
+.venv/
