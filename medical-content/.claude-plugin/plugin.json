@@ -1,0 +1,5 @@
+{
+  "name": "medical-content",
+  "version": "0.1.0",
+  "description": "Turns an exam topic into a checked study package: lesson, practice questions, automatic checks, independent review and human approval."
+}

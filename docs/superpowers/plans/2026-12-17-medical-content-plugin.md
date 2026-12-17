@@ -139,7 +139,7 @@ Notes for the writer: <required when the decision is revise>
 **Files:** none in the repository. The check runs from the Terminal.
 
 - [ ] **Step 1: Owner installs Python.** She downloads the current macOS installer from python.org (Downloads → macOS → latest stable Python 3 release), double-clicks it and follows the steps; it asks for her Mac password. Claude guides her screen by screen.
-- [ ] **Step 2: Verify.** In a new Terminal window: `python3 --version`. Expected: 3.11 or newer (not 3.9.6). `python3 -c "import tomllib; print('ok')"`. Expected: `ok`. If the old version still shows, check `which python3` (expected `/usr/local/bin/python3`) and open a new Terminal window.
+- [ ] **Step 2: Verify.** In a new Terminal window: `python3 --version`. Expected: 3.11 or newer (not 3.9.6). `python3 -c "import tomllib; print('ok')"`. Expected: `ok`. If the old version still shows, check `which python3` (expected `/usr/local/bin/python3`) and open a new Terminal window. Then run the installer's `Install Certificates.command` (in `/Applications/Python 3.x/`); without it, `urllib` fails on https pages with `CERTIFICATE_VERIFY_FAILED`. Verify that an https request to `https://training.seer.cancer.gov/anatomy/` returns status 200.
 - [ ] **Step 3: Checkpoint.** Explain what changed: the new Python sits alongside Apple's and is now the one `python3` runs. Wait for OK. Nothing to commit.
 
 ### Task 1: Plugin skeleton, exam profile and topic list

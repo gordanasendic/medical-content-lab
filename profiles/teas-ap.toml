@@ -1,0 +1,35 @@
+# Exam profile: everything that is specific to one exam.
+# The pipeline's instructions and checks read these values instead of hard-coding them.
+# Lines starting with # are comments.
+
+id = "teas-ap"
+exam = "ATI TEAS 7"
+section = "Science: Human Anatomy & Physiology"
+learner = "Pre-nursing and pre-allied-health students in the US, often studying on a phone"
+
+# How many learning objectives each package has.
+objectives = { min = 4, max = 5, default = 4 }
+
+# Practice questions
+questions_per_objective = 3
+options = ["A", "B", "C", "D"]   # four options, one best answer
+
+# Reading time for the lesson, in minutes (from, to)
+reading_minutes = [10, 12]
+
+# Every objective must start with one of these observable verbs (never "understand" or "know").
+allowed_verbs = [
+  "identify", "describe", "explain", "trace", "compare", "contrast",
+  "distinguish", "differentiate", "predict", "classify", "label", "locate",
+  "name", "list", "outline", "sequence", "relate", "apply", "summarize", "define",
+]
+
+# Words that must never appear in package content: nothing is called verified by the AI.
+banned_phrases = ["verified", "fact-checked", "fact checked", "medically reviewed", "physician-approved"]
+
+# Credit lines, copied exactly into every package that uses that agency's pages.
+[credits]
+NCI = "Source: National Cancer Institute (NCI), SEER Training Modules. Adapted from the National Cancer Institute."
+NHLBI = "Source: National Heart, Lung, and Blood Institute; National Institutes of Health; U.S. Department of Health and Human Services."
+NIDDK = "Source: National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)."
+ALL = "NCI, NHLBI, NIDDK and NIH do not endorse this content."

@@ -1,0 +1,171 @@
+# Topic list for the TEAS anatomy & physiology profile.
+# Each topic says how deep it goes, what is left out, and exactly which pages it is written from.
+# No-gaps rule: a topic's depth is limited to what its source pages actually teach.
+# The pipeline saves only the pages listed here; the AI never picks pages itself.
+
+exam_profile = "teas-ap"
+
+# ---------------------------------------------------------------------------
+[[topics]]
+id = "heart-blood-flow"
+title = "Blood flow through the heart / cardiac cycle"
+body_system = "Cardiovascular"
+depth = [
+  "Chambers of the heart",
+  "Valves of the heart and their locations",
+  "Path of blood through the heart and lungs",
+  "Pulmonary vs systemic circuits",
+  "Systole vs diastole",
+  "Valves opening and closing during the cardiac cycle",
+  "Heart sounds (lub-dub) linked to valve closure",
+]
+out_of_scope = [
+  "Isovolumic phases",
+  "Pressure and volume values",
+  "Third and fourth heart sounds (S3, S4)",
+  "Pressure-time graphs",
+]
+
+  [[topics.sources]]
+  id = "seer-heart-structure"
+  title = "SEER: Structure of the Heart"
+  url = "https://training.seer.cancer.gov/anatomy/cardiovascular/heart/structure.html"
+  agency = "NCI"
+
+  [[topics.sources]]
+  id = "seer-heart-physiology"
+  title = "SEER: Physiology of the Heart"
+  url = "https://training.seer.cancer.gov/anatomy/cardiovascular/heart/physiology.html"
+  agency = "NCI"
+
+  [[topics.sources]]
+  id = "nhlbi-blood-flow"
+  title = "NHLBI: How the Heart Works - How Blood Flows through the Heart"
+  url = "https://www.nhlbi.nih.gov/health/heart/blood-flow"
+  agency = "NHLBI"
+
+  [[topics.sources]]
+  id = "nhlbi-heart-beats"
+  title = "NHLBI: How the Heart Works - How the Heart Beats"
+  url = "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+  agency = "NHLBI"
+
+# ---------------------------------------------------------------------------
+[[topics]]
+id = "bone-skeleton"
+title = "Bone structure and the skeleton"
+body_system = "Skeletal"
+depth = [
+  "Functions of the skeleton (support, protection, movement, mineral storage, blood cell formation)",
+  "The four bone shapes: long, short, flat, irregular",
+  "Parts of a long bone: diaphysis, epiphysis, periosteum, medullary cavity, articular cartilage",
+  "Compact vs spongy bone",
+  "Bone cells: osteoblasts, osteocytes, osteoclasts",
+  "Axial vs appendicular skeleton",
+]
+out_of_scope = [
+  "Sesamoid bones",
+  "Yellow marrow",
+]
+
+  [[topics.sources]]
+  id = "seer-skeletal-intro"
+  title = "SEER: Introduction to the Skeletal System"
+  url = "https://training.seer.cancer.gov/anatomy/skeletal/"
+  agency = "NCI"
+
+  [[topics.sources]]
+  id = "seer-bone-tissue"
+  title = "SEER: Structure of Bone Tissue"
+  url = "https://training.seer.cancer.gov/anatomy/skeletal/tissue.html"
+  agency = "NCI"
+
+  [[topics.sources]]
+  id = "seer-bone-classification"
+  title = "SEER: Classification of Bones"
+  url = "https://training.seer.cancer.gov/anatomy/skeletal/classification.html"
+  agency = "NCI"
+
+  [[topics.sources]]
+  id = "seer-bone-growth"
+  title = "SEER: Bone Development & Growth"
+  url = "https://training.seer.cancer.gov/anatomy/skeletal/growth.html"
+  agency = "NCI"
+
+  [[topics.sources]]
+  id = "seer-skeleton-divisions"
+  title = "SEER: Divisions of the Skeleton"
+  url = "https://training.seer.cancer.gov/anatomy/skeletal/divisions/"
+  agency = "NCI"
+
+# ---------------------------------------------------------------------------
+[[topics]]
+id = "kidneys-urinary"
+title = "Kidneys and urinary tract: structure and functions"
+body_system = "Urinary"
+depth = [
+  "Kidney regions: cortex, medulla, renal pelvis",
+  "The glomerulus filters blood; the tubule returns needed substances and removes wastes",
+  "What normally stays out of urine (proteins, blood cells)",
+  "Path of urine: kidney, ureter, bladder, urethra",
+  "ADH and water reabsorption",
+  "Other kidney functions: erythropoietin, renin and blood pressure, electrolytes, blood pH",
+]
+out_of_scope = [
+  "Named tubule segments (proximal and distal tubule, loop of Henle in detail)",
+  "Secretion as a named process",
+]
+
+  [[topics.sources]]
+  id = "seer-urinary-intro"
+  title = "SEER: Introduction to the Urinary System"
+  url = "https://training.seer.cancer.gov/anatomy/urinary/"
+  agency = "NCI"
+
+  [[topics.sources]]
+  id = "seer-urinary-components"
+  title = "SEER: Components of the Urinary System"
+  url = "https://training.seer.cancer.gov/anatomy/urinary/components/"
+  agency = "NCI"
+
+  [[topics.sources]]
+  id = "seer-kidneys"
+  title = "SEER: Kidneys"
+  url = "https://training.seer.cancer.gov/anatomy/urinary/components/kidney.html"
+  agency = "NCI"
+
+  [[topics.sources]]
+  id = "seer-ureters"
+  title = "SEER: Ureters"
+  url = "https://training.seer.cancer.gov/anatomy/urinary/components/ureters.html"
+  agency = "NCI"
+
+  [[topics.sources]]
+  id = "seer-bladder"
+  title = "SEER: Urinary Bladder"
+  url = "https://training.seer.cancer.gov/anatomy/urinary/components/bladder.html"
+  agency = "NCI"
+
+  [[topics.sources]]
+  id = "seer-urethra"
+  title = "SEER: Urethra"
+  url = "https://training.seer.cancer.gov/anatomy/urinary/components/urethra.html"
+  agency = "NCI"
+
+  [[topics.sources]]
+  id = "seer-pituitary"
+  title = "SEER: Pituitary & Pineal Glands"
+  url = "https://training.seer.cancer.gov/anatomy/endocrine/glands/pituitary.html"
+  agency = "NCI"
+
+  [[topics.sources]]
+  id = "niddk-kidneys"
+  title = "NIDDK: Your Kidneys & How They Work"
+  url = "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work"
+  agency = "NIDDK"
+
+  [[topics.sources]]
+  id = "niddk-urinary-tract"
+  title = "NIDDK: The Urinary Tract & How It Works"
+  url = "https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-tract-how-it-works"
+  agency = "NIDDK"

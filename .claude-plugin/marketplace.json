@@ -1,0 +1,11 @@
+{
+  "name": "medical-content",
+  "owner": { "name": "gordanasendic" },
+  "plugins": [
+    {
+      "name": "medical-content",
+      "source": "./medical-content",
+      "description": "Turns an exam topic into a checked study package: lesson, practice questions, automatic checks, independent review and human approval."
+    }
+  ]
+}
