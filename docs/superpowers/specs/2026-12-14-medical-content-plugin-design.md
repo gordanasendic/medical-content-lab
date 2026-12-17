@@ -4,6 +4,14 @@
 **Status:** approved by the owner on 2026-12-17
 **Covers:** part A of the project plan (the Claude Code plugin). Part B (batch script with the Claude Agent SDK) and the Evaluation get their own designs later; this design lists what the plugin must provide for them.
 
+## Summary
+
+A Claude Code plugin that turns one exam topic (ATI TEAS anatomy & physiology) into a study package: 4–5 learning objectives, a short phone-friendly lesson, a diagram brief, a real-life example, common confusions, and 12–15 single-best-answer questions with every option explained. It works only from copyright-free US government sources (NCI SEER Training Modules, plus NHLBI and NIDDK pages), and every key fact links to the page it came from. Each package passes through seven saved steps:
+
+**save sources → objectives → lesson → questions → automatic checks → independent AI review → physician approval**
+
+Code, not the AI, does the checking and record-keeping. The AI reviewer quotes the source for every claim and never recommends approval. Only the physician can approve, and every decision is logged with a fingerprint of the exact content it covers. Section 4 lists the approaches that were considered and rejected.
+
 ## 1. Intent: what this is and why
 
 A Claude Code plugin that turns one TEAS anatomy & physiology topic into a checked study package: a short lesson plus practice questions. An independent AI reviewer checks the package against the saved source text, automatic checks catch format and sourcing errors, and a human subject-matter expert (the project owner, a physician) approves or rejects it. Nothing counts as finished without a logged human approval.
@@ -145,7 +153,7 @@ A separate reviewer subagent with its own instructions file.
 - **Question by question:** it checks that the keyed answer is correct and is the only defensible best answer; the distractors are plausible and from the same category; the question passes the cover-the-options test (answerable without seeing the options); it fits its objective; it is at TEAS level and not trivia; the wording is clear and fair.
 - **No verdict.** It reports findings with severity, flagged items first. It never recommends "approve". (Showing evidence rather than a recommendation reduces automation bias, per NIST AI 600-1 and the human-oversight literature.)
 - **States its limits.** It lists what it did not check (for example teaching quality, the diagram brief, anything beyond the saved sources).
-- **PubMed: not in this plan.** Claims marked *beyond the source* (for example a clinical example not on the saved pages) are flagged for the owner to judge. Checking them with Anthropic's PubMed connector is a planned extension after part A. Before designing it, confirm the connector works both in Claude Code and in the Agent SDK used by part B. The reviewer never invents a reference. *(Claude's call: the saved sources cover the TEAS level, and the connector isn't set up yet.)*
+- **PubMed: not in this plan.** Claims marked *beyond the source* (for example a clinical example not on the saved pages) are flagged for the owner to judge. Checking them with Anthropic's PubMed connector is a planned extension after part A. Before designing it, confirm the connector works both in Claude Code and in the Agent SDK used by part B. The reviewer never invents a reference. *(Proposed by Claude, approved by the owner: the saved sources cover the TEAS level, and the connector isn't set up yet.)*
 
 ## 9. Approval sheet and the owner's decision
 
@@ -161,10 +169,10 @@ E. Decision: Approve / Revise (notes go back to the writer) / Reject, with a rea
 ```
 
 - **The decision is the owner's own action.** The AI must not be able to write or change an approval. The decision record is created from what she does (for example a command she types, captured by code), and a hook blocks the AI from writing to the decision record.
-- **Every decision is logged** with date, package version, decision and reason. A package only counts as finished when an *Approve* record exists for its current version.
-- **Her per-question checklist is saved** as part of the decision record (per question: fine / issue + short note). This keeps a record of the expert's judgement (anti-goal 2) and gives the Evaluation data, such as how often she and the AI reviewer disagree. *(Claude's call.)*
-- **Versions are separate folders** inside the package folder (`v1`, `v2`, …), not just Git history, so the owner can open and compare them directly. An approval belongs to one version folder. *(Claude's call.)*
-- **Revise** saves her notes; nothing re-runs automatically. Re-running is a separate command she gives. Claude proposes the earliest step her notes affect, she confirms it, and that step **and every step after it** re-run into a new version folder. Later steps are never skipped. *(Claude's call: keeps the decision capture free of AI work, and avoids silently skipping a dependent step.)*
+- **Every decision is logged** with date, package version, decision, reason, and a fingerprint (a SHA-256 hash) of that version's content. A package only counts as finished when an *Approve* record exists for its current version and the content still matches the fingerprint, so any later change to approved content is visible.
+- **Her per-question checklist is saved** as part of the decision record (per question: fine / issue + short note). This keeps a record of the expert's judgement (anti-goal 2) and gives the Evaluation data, such as how often she and the AI reviewer disagree. *(Proposed by Claude, approved by the owner.)*
+- **Versions are separate folders** inside the package folder (`v1`, `v2`, …), not just Git history, so the owner can open and compare them directly. An approval belongs to one version folder. *(Proposed by Claude, approved by the owner.)*
+- **Revise** saves her notes; nothing re-runs automatically. Re-running is a separate command she gives. Claude proposes the earliest step her notes affect, she confirms it, and that step **and every step after it** re-run into a new version folder. Later steps are never skipped. *(Proposed by Claude, approved by the owner: keeps the decision capture free of AI work, and avoids silently skipping a dependent step.)*
 - **Approval doesn't change the package content.** The approval record sits beside the version it approves.
 
 **What is public (decided with the owner):** everything the pipeline produces goes into the public repository: approved, revised and rejected versions, review sheets and decision records. Publishing what the review caught makes the review process auditable (anti-goals 2 and 3). Copies with planted errors live in a separate, clearly labelled evaluation folder ("contains deliberate errors"). Every saved source file carries its page title, link and credit line. Whether approved packages show the reviewer's name is decided before the first package is published.
@@ -173,7 +181,7 @@ E. Decision: Approve / Revise (notes go back to the writer) / Reject, with a rea
 
 - **The owner writes** the medical and educational rules: the lesson style rules, the item-writing rules (in her own words, following NBME principles), and the reviewer's medical rules. Claude advises and suggests.
 - **Claude writes** the technical wiring: plugin structure, command, step orchestration, hooks, check scripts, file layout. Kept small, with a plain-English comment on every step.
-- **Order of work:** the build task for each writing or review step starts with a session where the owner writes that step's rules, with Claude advising. To test the wiring before her rules exist, Claude may use a minimal stand-in rules file. It is clearly labelled `STAND-IN — to be replaced by the owner` and is never used to produce a package she grades. *(Claude's call.)*
+- **Order of work:** the build task for each writing or review step starts with a session where the owner writes that step's rules, with Claude advising. To test the wiring before her rules exist, Claude may use a minimal stand-in rules file. It is clearly labelled `STAND-IN — to be replaced by the owner` and is never used to produce a package she grades. *(Proposed by Claude, approved by the owner.)*
 
 ## 11. Transparency (anti-goal 7)
 
