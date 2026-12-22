@@ -138,7 +138,8 @@ Deterministic checks, run by code rather than the AI, before any human or AI rev
 - every source tag's link matches a page that is actually in the saved source extract, and its title matches that page. This catches invented or mistyped sources. It can't tell whether the page supports the claim; that's the reviewer's job;
 - the sources list and the required credit lines are present, including "Adapted from the National Cancer Institute" whenever a SEER page is used;
 - the package contains no images and no links to image files;
-- the words "verified", "fact-checked" or similar do not appear in the package unless the owner has approved it.
+- the words "verified", "fact-checked" or similar do not appear in the package unless the owner has approved it;
+- the lesson and questions contain no calls to action copied from the source pages ("watch a video", "visit our … page", "find out if …", suggestions to see a doctor or join a trial). The saved source pages keep them word for word, because they are the record of what the source said; NIDDK's reuse terms forbid edited versions that recommend treatments or referrals. (Added by the owner on 2026-12-22, after reviewing the saved pages.)
 
 Failures are listed on the approval sheet. A failed check doesn't stop the pipeline; it is shown prominently.
 
