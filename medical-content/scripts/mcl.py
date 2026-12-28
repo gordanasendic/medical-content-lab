@@ -4,7 +4,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from mclib import checks, config, fetch
+from mclib import checks, config, decision, fetch, paths, sheet
 
 
 def cmd_validate(args) -> int:
@@ -68,6 +68,55 @@ def cmd_check(args) -> int:
     return 0
 
 
+def cmd_sheet(args) -> int:
+    # Step 7: build the approval sheet for the owner. Never overwrites a sheet that exists.
+    root = Path(args.root)
+    topics = config.load_topics(root / "topics" / f"{args.exam}.toml")
+    try:
+        topic = config.get_topic(topics, args.topic_id)
+    except KeyError as e:
+        print(e.args[0])
+        return 1
+    folder = root / args.version_dir
+    if not folder.is_dir():
+        print(f"No package folder at {folder}")
+        return 1
+    try:
+        path = sheet.write_sheet(folder, topic)
+    except FileExistsError as e:
+        print(e)
+        return 1
+    print(f"Approval sheet ready: {path}")
+    print("Fill in sections D and E, save, then record your decision in the Terminal app.")
+    return 0
+
+
+def cmd_status(args) -> int:
+    # Where each topic stands. FINISHED only when approved AND unchanged since approval.
+    root = Path(args.root)
+    topics = config.load_topics(root / "topics" / f"{args.exam}.toml")
+    chosen = [t for t in topics["topics"] if not args.topic_id or t["id"] == args.topic_id]
+    if not chosen:
+        print(f"Unknown topic id: {args.topic_id!r}")
+        return 1
+    for topic in chosen:
+        n = paths.latest_version(root, topic["id"])
+        if n is None:
+            print(f"{topic['id']}: no package yet")
+            continue
+        folder = paths.version_dir(root, topic["id"], n)
+        entry = decision.read_record(folder)
+        if entry is None:
+            state = "awaiting decision" if (folder / sheet.SHEET_NAME).exists() else "in progress (no approval sheet yet)"
+        elif entry["decision"] == "approve":
+            state = ("FINISHED (approved, content unchanged)" if decision.is_finished(folder)
+                     else "NOT FINISHED: approved, but the content changed after approval")
+        else:
+            state = f"{entry['decision']} (recorded {entry['recorded_at']})"
+        print(f"{topic['id']} v{n}: {state}")
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="mcl", description="Medical content pipeline scripts")
     parser.add_argument("--root", default=".", help="the project folder (default: current folder)")
@@ -82,6 +131,13 @@ def main(argv=None) -> int:
     p_check.add_argument("topic_id", help="for example: heart-blood-flow")
     p_check.add_argument("version_dir", help="for example: packages/heart-blood-flow/v1")
     p_check.set_defaults(func=cmd_check)
+    p_sheet = sub.add_parser("sheet", help="step 7: build the approval sheet for the owner")
+    p_sheet.add_argument("topic_id")
+    p_sheet.add_argument("version_dir")
+    p_sheet.set_defaults(func=cmd_sheet)
+    p_status = sub.add_parser("status", help="show where each topic stands")
+    p_status.add_argument("topic_id", nargs="?", help="one topic (default: all)")
+    p_status.set_defaults(func=cmd_status)
     args = parser.parse_args(argv)
     return args.func(args)
 
