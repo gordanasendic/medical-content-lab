@@ -4,7 +4,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from mclib import config, fetch
+from mclib import checks, config, fetch
 
 
 def cmd_validate(args) -> int:
@@ -42,6 +42,32 @@ def cmd_fetch(args) -> int:
     return 0
 
 
+def cmd_check(args) -> int:
+    # Step 5: run the automatic checks on a package and write 05-checks.md and 05-checks.json.
+    # Always ends normally: a failed check is reported, it never stops the pipeline.
+    root = Path(args.root)
+    profile = config.load_profile(root / "profiles" / f"{args.exam}.toml")
+    topics = config.load_topics(root / "topics" / f"{args.exam}.toml")
+    try:
+        topic = config.get_topic(topics, args.topic_id)
+    except KeyError as e:
+        print(e.args[0])
+        return 1
+    folder = root / args.version_dir
+    if not folder.is_dir():
+        print(f"No package folder at {folder}")
+        return 1
+    results = checks.run_checks(folder, profile, topic)
+    checks.write_report(results, folder)
+    passed = sum(r["passed"] for r in results)
+    print(f"{passed} of {len(results)} checks passed")
+    for r in results:
+        if not r["passed"]:
+            print(f"- FAILED {r['id']}: {r['detail']}")
+    print(f"Report: {folder / '05-checks.md'}")
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="mcl", description="Medical content pipeline scripts")
     parser.add_argument("--root", default=".", help="the project folder (default: current folder)")
@@ -52,6 +78,10 @@ def main(argv=None) -> int:
     p_fetch.add_argument("topic_id", help="for example: heart-blood-flow")
     p_fetch.add_argument("version_dir", help="for example: packages/heart-blood-flow/v1")
     p_fetch.set_defaults(func=cmd_fetch)
+    p_check = sub.add_parser("check", help="step 5: run the automatic checks on a package")
+    p_check.add_argument("topic_id", help="for example: heart-blood-flow")
+    p_check.add_argument("version_dir", help="for example: packages/heart-blood-flow/v1")
+    p_check.set_defaults(func=cmd_check)
     args = parser.parse_args(argv)
     return args.func(args)
 

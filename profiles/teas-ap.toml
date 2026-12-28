@@ -14,6 +14,10 @@ objectives = { min = 4, max = 5, default = 4 }
 questions_per_objective = 3
 options = ["A", "B", "C", "D"]   # four options, one best answer
 
+# Each option's explanation must have at least this many words. A code check can only catch
+# empty or copy-paste explanations; whether an explanation teaches well is judged by people.
+explanation_min_words = 8
+
 # Reading time for the lesson, in minutes (from, to)
 reading_minutes = [10, 12]
 
@@ -26,6 +30,14 @@ allowed_verbs = [
 
 # Words that must never appear in package content: nothing is called verified by the AI.
 banned_phrases = ["verified", "fact-checked", "fact checked", "medically reviewed", "physician-approved"]
+
+# Calls to action copied from source pages must not appear in the lesson or questions
+# (the saved source pages keep them word for word). Matched without regard to capital letters.
+calls_to_action = [
+  "watch a video", "watch the video", "visit our", "find out if", "learn more", "read more",
+  "click here", "talk to your doctor", "talk with your doctor", "ask your doctor",
+  "see your doctor", "health care provider", "clinical trial",
+]
 
 # Credit lines, copied exactly into every package that uses that agency's pages.
 [credits]
