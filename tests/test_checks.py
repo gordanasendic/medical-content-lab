@@ -14,7 +14,7 @@ PROFILE = config.load_profile(ROOT / "profiles" / "teas-ap.toml")
 TOPIC = config.get_topic(config.load_topics(ROOT / "topics" / "teas-ap.toml"), "heart-blood-flow")
 ALL_IDS = ["parts-present", "objective-count", "objective-verbs", "question-plan", "question-format",
            "questions-per-objective", "source-links", "sources-block", "no-images",
-           "no-verified-claims", "no-calls-to-action", "explanations-substantive"]
+           "no-verified-claims", "no-calls-to-action", "explanations-substantive", "lesson-length"]
 
 
 class GoodPackageTest(unittest.TestCase):
@@ -149,6 +149,27 @@ class BrokenPackageTest(unittest.TestCase):
         self.edit("04-questions.md", "- B: The pulmonary veins bring blood from the lungs into the left atrium; they carry blood toward the heart.",
                   "- B: The venae cavae bring blood from the body into the right atrium; they carry blood toward the heart.")
         self.assert_only_failure("explanations-substantive", "Q9")
+
+    def test_paragraph_with_three_sentences(self):
+        self.edit("03-lesson.md", "Knowing the path of blood explains why the left ventricle has the thickest wall.",
+                  "Knowing the path of blood explains why the left ventricle has the thickest wall. It pumps to the body. The right ventricle pumps to the lungs.")
+        self.assert_only_failure("lesson-length", "3 sentences")
+
+    def test_sentence_over_twenty_words(self):
+        self.edit("03-lesson.md", "Knowing the path of blood explains why the left ventricle has the thickest wall.",
+                  "Knowing the whole path of blood through all four chambers and both circuits explains why the left ventricle has the thickest and strongest wall.")
+        self.assert_only_failure("lesson-length", "24 words")
+
+    def test_source_tags_do_not_count_as_words(self):
+        # The fixture's first paragraph has a long link; only the words the student reads count.
+        results = {r["id"]: r for r in checks.run_checks(self.pkg, PROFILE, TOPIC)}
+        self.assertTrue(results["lesson-length"]["passed"], results["lesson-length"]["detail"])
+
+    def test_diagram_brief_is_not_measured(self):
+        self.edit("03-lesson.md", "A front view of the heart with the four chambers labelled, arrows showing blood flow, and the four valves marked.",
+                  "A front view of the heart with the four chambers labelled, arrows showing the direction of blood flow through every chamber and vessel, and the four valves marked clearly. Second sentence. Third sentence.")
+        results = {r["id"]: r for r in checks.run_checks(self.pkg, PROFILE, TOPIC)}
+        self.assertTrue(results["lesson-length"]["passed"], results["lesson-length"]["detail"])
 
     def test_missing_why_it_matters(self):
         self.edit("03-lesson.md", "## Why it matters\n", "")

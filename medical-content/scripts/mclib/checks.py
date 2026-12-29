@@ -75,6 +75,46 @@ def _explanation_problems(questions: list, min_words: int) -> list:
     return problems
 
 
+LIST_ITEM = re.compile(r"^\s*(?:[-*]|\d+\.)\s+")
+
+
+def _sentences(text: str) -> list:
+    # Split text into sentences at ".", "!" or "?" followed by a space (or the end).
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+", text.strip()) if x.strip()]
+
+
+def _length_problems(lesson: str, max_words: int, max_sentences: int) -> list:
+    # Measure only what the student reads: source tags and bold marks are removed,
+    # headings are skipped, and each list item counts as its own short paragraph.
+    problems = []
+    for heading in ["Core lesson", "Why it matters", "Common confusions"]:
+        text = parse.section(lesson, heading) or ""
+        text = re.sub(r"\[([^\]]+)\]\([^)]+\)", "", text).replace("**", "")
+        blocks = []
+        for para in re.split(r"\n\s*\n", text):
+            current = []
+            for line in para.splitlines():
+                if not line.strip() or line.lstrip().startswith("#"):
+                    continue
+                if LIST_ITEM.match(line):
+                    if current:
+                        blocks.append(" ".join(current))
+                    current = [LIST_ITEM.sub("", line)]
+                else:
+                    current.append(line.strip())
+            if current:
+                blocks.append(" ".join(current))
+        for block in blocks:
+            sentences = _sentences(block)
+            if len(sentences) > max_sentences:
+                problems.append(f'{heading}: a paragraph has {len(sentences)} sentences ("{block[:50]}...")')
+            for sentence in sentences:
+                words = len(sentence.split())
+                if words > max_words:
+                    problems.append(f'{heading}: a sentence has {words} words ("{sentence[:50]}...")')
+    return problems
+
+
 def run_checks(version_dir: Path, profile: dict, topic: dict) -> list:
     # topic: the topic being checked (from the topic list); its pages are the ones saved in 01-sources.
     folder = Path(version_dir)
@@ -210,6 +250,12 @@ def run_checks(version_dir: Path, profile: dict, topic: dict) -> list:
     if len(problems) > 8:
         problems = problems[:8] + [f"and {len(problems) - 8} more"]
     results.append(_result("explanations-substantive", problems))
+
+    # 13. lesson-length: sentence and paragraph length limits from the profile (the owner's rules).
+    problems = _length_problems(lesson, profile.get("max_sentence_words", 20), profile.get("max_paragraph_sentences", 3))
+    if len(problems) > 8:
+        problems = problems[:8] + [f"and {len(problems) - 8} more"]
+    results.append(_result("lesson-length", problems))
 
     return results
 

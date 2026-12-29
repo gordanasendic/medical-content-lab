@@ -18,6 +18,12 @@ options = ["A", "B", "C", "D"]   # four options, one best answer
 # empty or copy-paste explanations; whether an explanation teaches well is judged by people.
 explanation_min_words = 8
 
+# Length limits for the lesson text the student reads (core lesson, why it matters, common
+# confusions; not the diagram brief or the sources). Keep these in step with
+# medical-content/rules/lesson-style.md, where the same rules are written in words.
+max_sentence_words = 20
+max_paragraph_sentences = 2
+
 # Reading time for the lesson, in minutes (from, to)
 reading_minutes = [10, 12]
 

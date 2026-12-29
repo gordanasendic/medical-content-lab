@@ -141,6 +141,7 @@ Deterministic checks, run by code rather than the AI, before any human or AI rev
 - the words "verified", "fact-checked" or similar do not appear in the package unless the owner has approved it;
 - the lesson and questions contain no calls to action copied from the source pages ("watch a video", "visit our … page", "find out if …", suggestions to see a doctor or join a trial). The saved source pages keep them word for word, because they are the record of what the source said; NIDDK's reuse terms forbid edited versions that recommend treatments or referrals. (Added by the owner on 2026-12-22, after reviewing the saved pages.)
 - no explanation is empty or copy-paste: each option's explanation has at least 8 words, the same sentence pattern is not reused across options with only the option's name swapped in, and no two options in one question share an explanation. This only catches explanations that say nothing; whether an explanation teaches well is judged by the reviewer and the owner. (Added by the owner on 2026-12-28.)
+- the lesson text the student reads (core lesson, why it matters, common confusions) keeps the owner's length limits: at most `max_sentence_words` words per sentence and `max_paragraph_sentences` sentences per paragraph, set in the exam profile in step with her lesson rules (20 and 2 for TEAS). (Added by the owner on 2026-12-29, after a test lesson broke her paragraph rule without any check noticing.)
 
 Failures are listed on the approval sheet. A failed check doesn't stop the pipeline; it is shown prominently.
 
